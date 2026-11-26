@@ -41,6 +41,14 @@ def validate(text: str) -> None:
         raise ValueError("greeting contains control characters")
     if not text.strip():
         raise ValueError("greeting must not be only whitespace")
+    # The brief requires a REAL voicemail greeting, recorded as if by a cat:
+    # it must invite the caller to leave a message, and carry a cat cue.
+    lowered = text.lower()
+    if "leave a message" not in lowered and "leave a meow" not in lowered:
+        raise ValueError("greeting must invite the caller to leave a message")
+    cat_cues = ("red dot", "vet", "purr", "meow", "tuna", "nap", "whisker", "litter", "cat")
+    if not any(cue in lowered for cue in cat_cues):
+        raise ValueError("greeting must carry a cat-specific cue")
 
 
 def main() -> int:
